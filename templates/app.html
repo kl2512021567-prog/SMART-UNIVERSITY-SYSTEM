@@ -1,0 +1,944 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{{ title or "Smart University" }}</title>
+
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+  
+  <style>
+    /* ===== SMART UNIVERSITY - MAROON THEME ===== */
+    :root {
+      --maroon-deep: #5e2a3c;      /* deep maroon primary */
+      --maroon-bright: #aa4a6a;     /* vibrant maroon accent */
+      --maroon-soft: #fdf3f7;       /* soft maroon tint */
+      --maroon-light: #f9eaf0;      /* light background */
+      --maroon-border: #dbb8c6;      /* soft maroon border */
+      --maroon-muted: #7e5a6b;       /* muted maroon text */
+      --maroon-dark: #3b1e2a;        /* dark maroon for text */
+      --maroon-gold: #c99a6d;        /* warm gold accent */
+      --shadow: 0 15px 30px -10px rgba(94, 42, 60, 0.2);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: #fcf5f8;
+      color: var(--maroon-dark);
+    }
+
+    /* ===== TOPBAR ===== */
+    .topbar {
+      background: white;
+      border-bottom: 4px solid var(--maroon-bright);
+      padding: 0.8rem 2rem;
+      box-shadow: var(--shadow);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .brand-icon {
+      width: 52px;
+      height: 52px;
+      background: var(--maroon-deep);
+      color: white;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 2rem;
+      box-shadow: 0 6px 12px rgba(94, 42, 60, 0.3);
+    }
+
+    .brand-title {
+      font-size: 1.7rem;
+      font-weight: 700;
+      color: var(--maroon-deep);
+      line-height: 1.2;
+    }
+
+    .brand-sub {
+      font-size: 0.85rem;
+      color: var(--maroon-muted);
+      font-weight: 500;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .btn-soft {
+      padding: 0.5rem 1.5rem;
+      border-radius: 50px;
+      border: 2px solid var(--maroon-border);
+      background: white;
+      color: var(--maroon-deep);
+      font-weight: 600;
+      text-decoration: none;
+      transition: 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-soft:hover {
+      background: var(--maroon-deep);
+      color: white;
+      border-color: var(--maroon-deep);
+    }
+
+    .btn-soft:hover i {
+      color: white;
+    }
+
+    .btn-soft i {
+      color: var(--maroon-bright);
+      font-size: 1rem;
+    }
+
+    /* ===== MAIN CONTAINER ===== */
+    .page-wrap {
+      max-width: 1400px;
+      margin: 2rem auto;
+      padding: 0 2rem;
+    }
+
+    /* ===== PANEL STYLES ===== */
+    .panel {
+      background: white;
+      border-radius: 28px;
+      padding: 2.5rem;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--maroon-border);
+      margin-bottom: 2rem;
+    }
+
+    .panel-title {
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: var(--maroon-deep);
+      margin-bottom: 0.5rem;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .panel-title i {
+      color: var(--maroon-bright);
+    }
+
+    .panel-sub {
+      color: var(--maroon-muted);
+      font-size: 1.1rem;
+      margin-bottom: 2rem;
+      padding-bottom: 1rem;
+      border-bottom: 2px dashed var(--maroon-border);
+    }
+
+    /* ===== KPI ROW ===== */
+    .kpi-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 24px;
+      margin: 2rem 0;
+    }
+
+    .kpi {
+      background: linear-gradient(145deg, white, var(--maroon-soft));
+      border-radius: 24px;
+      padding: 2rem 1.8rem;
+      border: 1px solid var(--maroon-border);
+      box-shadow: 0 8px 0 var(--maroon-deep);
+      transition: 0.2s;
+    }
+
+    .kpi:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 13px 0 var(--maroon-deep);
+    }
+
+    .kpi-value {
+      font-size: 3rem;
+      font-weight: 800;
+      color: var(--maroon-deep);
+      line-height: 1;
+    }
+
+    .kpi-label {
+      color: var(--maroon-muted);
+      font-weight: 600;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-top: 0.8rem;
+    }
+
+    .kpi-label i {
+      color: var(--maroon-bright);
+      margin-right: 6px;
+    }
+
+    /* ===== ACTION ROW ===== */
+    .actions-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin: 2rem 0;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 0.9rem 2.2rem;
+      background: white;
+      border: 2px solid var(--maroon-border);
+      border-radius: 60px;
+      color: var(--maroon-deep);
+      font-weight: 700;
+      text-decoration: none;
+      transition: 0.2s;
+      box-shadow: 0 4px 0 var(--maroon-border);
+    }
+
+    .pill i {
+      color: var(--maroon-bright);
+      font-size: 1.2rem;
+    }
+
+    .pill:hover {
+      background: var(--maroon-deep);
+      border-color: var(--maroon-deep);
+      color: white;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 0 var(--maroon-dark);
+    }
+
+    .pill:hover i {
+      color: white;
+    }
+
+    .pill.active {
+      background: var(--maroon-bright);
+      border-color: var(--maroon-bright);
+      color: white;
+      box-shadow: 0 4px 0 var(--maroon-deep);
+    }
+
+    .pill.active i {
+      color: white;
+    }
+
+    /* ===== TABLE STYLES ===== */
+    .table-wrap {
+      background: white;
+      border-radius: 24px;
+      border: 2px solid var(--maroon-border);
+      overflow: hidden;
+      margin: 2rem 0;
+      box-shadow: 0 8px 0 var(--maroon-deep);
+    }
+
+    .thead-soft {
+      background: var(--maroon-soft);
+    }
+
+    .th {
+      padding: 1.2rem 1rem !important;
+      font-weight: 800;
+      color: var(--maroon-deep);
+      text-transform: uppercase;
+      font-size: 0.85rem;
+      letter-spacing: 0.5px;
+      border-bottom: 3px solid var(--maroon-bright) !important;
+    }
+
+    .td {
+      padding: 1.2rem 1rem !important;
+      vertical-align: middle;
+      border-bottom: 1px solid var(--maroon-border);
+      color: #2d3a4a;
+    }
+
+    .row-soft:hover {
+      background: var(--maroon-soft);
+    }
+
+    .mono {
+      font-family: 'Courier New', monospace;
+      font-weight: 700;
+      background: var(--maroon-soft);
+      padding: 0.3rem 1rem;
+      border-radius: 40px;
+      display: inline-block;
+      color: var(--maroon-deep);
+      border: 1px solid var(--maroon-border);
+    }
+
+    /* ===== CHIP STYLES ===== */
+    .chip {
+      display: inline-block;
+      background: white;
+      border: 2px solid var(--maroon-border);
+      border-radius: 40px;
+      padding: 0.4rem 1.2rem;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin: 0.2rem 0.3rem;
+      color: var(--maroon-deep);
+      box-shadow: 0 2px 0 var(--maroon-muted);
+    }
+
+    .badge-soft {
+      display: inline-block;
+      padding: 0.5rem 1.5rem;
+      border-radius: 40px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      border: 2px solid transparent;
+    }
+
+    .badge-soft.success {
+      background: #f0d9e5;
+      color: var(--maroon-deep);
+      border-color: var(--maroon-bright);
+    }
+
+    .badge-soft.muted {
+      background: var(--maroon-soft);
+      color: var(--maroon-muted);
+      border-color: var(--maroon-border);
+    }
+
+    /* ===== CLICKABLE CARDS ===== */
+    .clickable-card {
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-decoration: none;
+      color: inherit;
+      display: block;
+    }
+
+    .clickable-card:hover {
+      transform: translateY(-8px);
+    }
+
+    .clickable-card .card-soft {
+      height: 100%;
+      transition: all 0.3s ease;
+    }
+
+    .clickable-card:hover .card-soft {
+      border-color: var(--maroon-bright);
+      box-shadow: 0 10px 0 var(--maroon-deep);
+    }
+
+    /* ===== CARD STYLES ===== */
+    .card-soft {
+      background: white;
+      border: 2px solid var(--maroon-border);
+      border-radius: 24px;
+      padding: 2rem;
+      height: 100%;
+      box-shadow: 0 6px 0 var(--maroon-deep);
+    }
+
+    .card-soft h5 {
+      color: var(--maroon-deep);
+      font-weight: 700;
+      margin-bottom: 1.2rem;
+    }
+
+    /* ===== CODEBOX ===== */
+    .codebox {
+      background: #2c1e24;
+      color: #fad9e6;
+      padding: 1.8rem;
+      border-radius: 20px;
+      font-family: 'Courier New', monospace;
+      font-size: 0.9rem;
+      overflow-x: auto;
+      border: 3px solid var(--maroon-bright);
+      margin-top: 1rem;
+    }
+
+    /* ===== SECTION TITLE ===== */
+    .section-title {
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: var(--maroon-deep);
+      margin: 2rem 0 1.2rem;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .section-title i {
+      color: var(--maroon-bright);
+    }
+
+    /* ===== INFO LINE ===== */
+    .info-line {
+      background: var(--maroon-soft);
+      border-radius: 60px;
+      padding: 1.2rem 2rem;
+      border: 2px solid var(--maroon-border);
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .tag {
+      background: var(--maroon-deep);
+      color: white;
+      padding: 0.5rem 1.5rem;
+      border-radius: 40px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+
+    /* ===== ALERTS ===== */
+    .alert {
+      border-radius: 60px;
+      border: none;
+      padding: 1.2rem 2rem;
+      font-weight: 500;
+    }
+
+    .alert-success {
+      background: #f0d9e5;
+      color: var(--maroon-deep);
+      border-left: 6px solid var(--maroon-bright);
+    }
+
+    .alert-danger {
+      background: #fce4e4;
+      color: #b34a4a;
+      border-left: 6px solid #b34a4a;
+    }
+
+    /* ===== ELIGIBILITY LIST ===== */
+    .eligibility-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 1rem;
+    }
+
+    .eligibility-item {
+      background: white;
+      border: 2px solid var(--maroon-border);
+      border-radius: 60px;
+      padding: 0.8rem 1.8rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 600;
+      color: var(--maroon-deep);
+    }
+
+    /* ===== BACK BUTTON ===== */
+    .back-button {
+      margin-bottom: 1.5rem;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 0.7rem 1.8rem;
+      background: white;
+      border: 2px solid var(--maroon-border);
+      border-radius: 50px;
+      color: var(--maroon-deep);
+      font-weight: 600;
+      text-decoration: none;
+      transition: 0.2s;
+    }
+
+    .back-link:hover {
+      background: var(--maroon-soft);
+      border-color: var(--maroon-bright);
+      transform: translateX(-5px);
+    }
+
+    .back-link i {
+      color: var(--maroon-bright);
+    }
+
+    /* ===== FOOTER ===== */
+    .footer-note {
+      text-align: center;
+      margin-top: 3rem;
+      color: var(--maroon-muted);
+      font-size: 0.9rem;
+      border-top: 2px dashed var(--maroon-border);
+      padding-top: 2rem;
+    }
+
+    .credit {
+      margin-top: 0.5rem;
+      font-size: 0.85rem;
+      color: var(--maroon-muted);
+      opacity: 0.8;
+    }
+
+    .credit i {
+      color: var(--maroon-bright);
+      font-size: 0.5rem;
+      margin: 0 4px;
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 768px) {
+      .topbar-inner {
+        flex-direction: column;
+        gap: 15px;
+      }
+      
+      .page-wrap {
+        padding: 0 1rem;
+      }
+      
+      .panel {
+        padding: 1.5rem;
+      }
+      
+      .kpi-row {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- TOP NAVBAR - MAROON THEME (only Dashboard & Home) -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="{{ url_for('home') }}" style="text-decoration: none; color: inherit;">
+        <div class="brand">
+          <div class="brand-icon">SU</div>
+          <div>
+            <div class="brand-title">Smart University</div>
+            <div class="brand-sub">Student & Course Management</div>
+          </div>
+        </div>
+      </a>
+
+      <div class="top-actions">
+        <a class="btn-soft" href="{{ url_for('dashboard') }}"><i class="fas fa-chart-pie"></i> Dashboard</a>
+        <a class="btn-soft" href="{{ url_for('home') }}"><i class="fas fa-home"></i> Home</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-wrap">
+    <!-- FLASH MESSAGES -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="pt-3">
+          {% for category, msg in messages %}
+            <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
+              <i class="fas fa-{% if category == 'success' %}check-circle{% else %}exclamation-circle{% endif %} me-2"></i>
+              {{ msg }}
+              <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+
+    <!-- BACK BUTTON for non-home, non-dashboard pages -->
+    {% if page not in ['home', 'dashboard'] %}
+      <div class="back-button">
+        <a href="javascript:history.back()" class="back-link"><i class="fas fa-arrow-left"></i> Back</a>
+      </div>
+    {% endif %}
+
+    <!-- ===== HOME PAGE (Default Landing Page) ===== -->
+    {% if page == "home" %}
+      <div class="panel">
+        <h2 class="panel-title"><i class="fas fa-gem"></i> Welcome to Smart University</h2>
+        <p class="panel-sub">Use the dashboard to view students, averages, distinction and graduation eligibility.</p>
+
+        <div class="actions-row">
+          <a class="pill" href="{{ url_for('dashboard') }}"><i class="fas fa-tachometer-alt"></i> Open dashboard</a>
+          <a class="pill" href="{{ url_for('add_student') }}"><i class="fas fa-user-plus"></i> Register new student</a>
+          <a class="pill" href="{{ url_for('add_grade') }}"><i class="fas fa-star"></i> Assign grades</a>
+          <a class="pill" href="{{ url_for('setup_courses') }}"><i class="fas fa-cog"></i> Setup courses</a>
+        </div>
+
+        <!-- CLICKABLE CARDS (now functional) -->
+        <div class="row g-4 mt-3">
+          <div class="col-md-4">
+            <a href="{{ url_for('view_grades') }}" class="clickable-card">
+              <div class="card-soft text-center">
+                <i class="fas fa-calculator fa-3x mb-3" style="color: var(--maroon-bright);"></i>
+                <h5>Grade Analysis</h5>
+                <p class="text-muted">Calculate averages and identify top performers</p>
+              </div>
+            </a>
+          </div>
+          <div class="col-md-4">
+            <a href="{{ url_for('view_courses') }}" class="clickable-card">
+              <div class="card-soft text-center">
+                <i class="fas fa-graduation-cap fa-3x mb-3" style="color: var(--maroon-bright);"></i>
+                <h5>Graduation Check</h5>
+                <p class="text-muted">Verify completion of all required courses</p>
+              </div>
+            </a>
+          </div>
+          <div class="col-md-4">
+            <a href="{{ url_for('setup_courses') }}" class="clickable-card">
+              <div class="card-soft text-center">
+                <i class="fas fa-sitemap fa-3x mb-3" style="color: var(--maroon-bright);"></i>
+                <h5>Course Prerequisites</h5>
+                <p class="text-muted">Manage course dependencies and rules</p>
+              </div>
+            </a>
+          </div>
+        </div>
+      </div>
+    {% endif %}
+
+    <!-- ===== DASHBOARD PAGE ===== -->
+    {% if page == "dashboard" %}
+      <div class="panel">
+        <h2 class="panel-title"><i class="fas fa-university"></i> University Overview</h2>
+        <p class="panel-sub">Dashboard from the <span class="mono">smart_university</span> database: students, enrollments, averages, and graduation.</p>
+
+        <!-- KPI CARDS -->
+        <div class="kpi-row">
+          <div class="kpi">
+            <div class="kpi-value">{{ kpi.students }}</div>
+            <div class="kpi-label"><i class="fas fa-users"></i> STUDENTS</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-value">{{ kpi.eligible }}</div>
+            <div class="kpi-label"><i class="fas fa-graduation-cap"></i> ELIGIBLE FOR GRADUATION</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-value">{{ kpi.distinction }}</div>
+            <div class="kpi-label"><i class="fas fa-award"></i> WITH DISTINCTION (AVG > 80)</div>
+          </div>
+        </div>
+
+        <!-- ACTION BUTTONS -->
+        <div class="actions-row">
+          <a class="pill" href="{{ url_for('view_courses') }}"><i class="fas fa-chart-line"></i> Course recommendations</a>
+          <a class="pill active" href="{{ url_for('add_grade') }}"><i class="fas fa-pen"></i> Assign grades</a>
+          <a class="pill" href="{{ url_for('add_student') }}"><i class="fas fa-user-plus"></i> Register new student</a>
+          <a class="pill" href="{{ url_for('view_grades') }}"><i class="fas fa-crown"></i> Top student by subject</a>
+        </div>
+
+        <!-- STUDENTS TABLE -->
+        <h4 class="section-title"><i class="fas fa-chart-line"></i> Students and grade averages</h4>
+
+        <div class="table-wrap">
+          <table class="table table-borderless align-middle mb-0">
+            <thead class="thead-soft">
+              <tr>
+                <th class="th">STUDENT ID</th>
+                <th class="th">NAME</th>
+                <th class="th">COURSES (GRADE)</th>
+                <th class="th text-end">AVERAGE</th>
+                <th class="th">DISTINCTION (AVG > 80)</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for s in dashboard_rows %}
+                <tr class="row-soft">
+                  <td class="td"><span class="mono">{{ s.sid }}</span></td>
+                  <td class="td"><strong>{{ s.name }}</strong></td>
+                  <td class="td">
+                    {% if s.courses and s.courses|length > 0 %}
+                      {% for c in s.courses %}
+                        <span class="chip">{{ c.code }} {{ c.grade }}%</span>
+                      {% endfor %}
+                    {% else %}
+                      <span class="text-muted">No grades</span>
+                    {% endif %}
+                  </td>
+                  <td class="td text-end"><strong class="fs-5">{{ s.avg_text }}</strong></td>
+                  <td class="td">
+                    {% if s.distinction == "YES" %}
+                      <span class="badge-soft success"><i class="fas fa-check-circle me-1"></i> Yes</span>
+                    {% else %}
+                      <span class="badge-soft muted">No</span>
+                    {% endif %}
+                  </td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+
+        <!-- PART A / PART B RESULTS -->
+        <div class="row g-4 mt-2">
+          <div class="col-lg-6">
+            <div class="card-soft">
+              <h5><i class="fas fa-crown me-2" style="color: var(--maroon-bright);"></i> Top-performing student (Part A)</h5>
+              <div class="info-line mt-3">
+                <span class="tag"><i class="fas fa-microchip me-1"></i> ANALYSIS</span>
+                <div>
+                  {% if top_student %}
+                    <strong class="fs-3" style="color: var(--maroon-deep);">{{ top_student.name }}</strong>
+                    <span class="badge-soft success ms-3 fs-6">avg {{ top_student.avg }}</span>
+                  {% else %}
+                    <span class="text-muted">No grades yet.</span>
+                  {% endif %}
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-6">
+            <div class="card-soft">
+              <h5><i class="fas fa-graduation-cap me-2" style="color: var(--maroon-bright);"></i> Eligible for graduation (Part B)</h5>
+              <div class="info-line mt-3">
+                <span class="tag"><i class="fas fa-database me-1"></i> REQUIREMENTS</span>
+                <div>
+                  {% if eligible_list and eligible_list|length > 0 %}
+                    <div class="eligibility-grid">
+                      {% for x in eligible_list %}
+                        <span class="eligibility-item">
+                          <i class="fas fa-check-circle" style="color: #27ae60;"></i>
+                          {{ x.sid }} – {{ x.name }}
+                        </span>
+                      {% endfor %}
+                    </div>
+                  {% else %}
+                    <span class="text-muted">No eligible students yet.</span>
+                  {% endif %}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-4 text-muted small">
+          <i class="fas fa-circle me-2" style="color: var(--maroon-bright); font-size: 0.5rem;"></i>
+          Students who have completed all required courses in the database (Prolog rules mirrored in Python)
+        </div>
+      </div>
+    {% endif %}
+
+    <!-- ===== ADD STUDENT PAGE ===== -->
+    {% if page == "add_student" %}
+      <div class="panel">
+        <h2 class="panel-title"><i class="fas fa-user-graduate"></i> Register new student</h2>
+        <p class="panel-sub">Add a student into the smart_university database.</p>
+
+        <form method="post" class="grid-form">
+          <div>
+            <label class="form-label fw-bold">Student ID</label>
+            <input name="id" class="form-control input-soft" placeholder="e.g. AM2512022031" required>
+          </div>
+          <div>
+            <label class="form-label fw-bold">Name</label>
+            <input name="name" class="form-control input-soft" placeholder="e.g. Adam" required>
+          </div>
+          <div class="form-actions">
+            <button class="btn btn-primary btn-round"><i class="fas fa-save me-2"></i>Save Student</button>
+            <a class="btn btn-outline-secondary btn-round" href="{{ url_for('view_students') }}"><i class="fas fa-list me-2"></i>View Students</a>
+          </div>
+        </form>
+      </div>
+    {% endif %}
+
+    <!-- ===== ADD GRADE PAGE ===== -->
+    {% if page == "add_grade" %}
+      <div class="panel">
+        <h2 class="panel-title"><i class="fas fa-pen-alt"></i> Assign grades</h2>
+        <p class="panel-sub">Add course grades for a student.</p>
+
+        <form method="post" class="grid-form">
+          <div>
+            <label class="form-label fw-bold">Student ID</label>
+            <input name="id" class="form-control input-soft" placeholder="e.g. AM2512022031" required>
+          </div>
+          <div>
+            <label class="form-label fw-bold">Course Code</label>
+            <input name="subject" class="form-control input-soft" placeholder="e.g. CS101" required>
+          </div>
+          <div>
+            <label class="form-label fw-bold">Grade (%)</label>
+            <input name="grade" type="number" class="form-control input-soft" placeholder="0 - 100" required>
+          </div>
+          <div class="form-actions">
+            <button class="btn btn-primary btn-round"><i class="fas fa-save me-2"></i>Save Grade</button>
+            <a class="btn btn-outline-secondary btn-round" href="{{ url_for('view_grades') }}"><i class="fas fa-table me-2"></i>View Grades</a>
+          </div>
+        </form>
+      </div>
+    {% endif %}
+
+    <!-- ===== ADD ENROLLMENT PAGE ===== -->
+    {% if page == "add_enrollment" %}
+      <div class="panel">
+        <h2 class="panel-title"><i class="fas fa-calendar-plus"></i> Add enrollment</h2>
+        <p class="panel-sub">Register student enrolled courses.</p>
+
+        <form method="post" class="grid-form">
+          <div>
+            <label class="form-label fw-bold">Student ID</label>
+            <input name="id" class="form-control input-soft" placeholder="e.g. AM2512022031" required>
+          </div>
+          <div>
+            <label class="form-label fw-bold">Course Code</label>
+            <input name="course_code" class="form-control input-soft" placeholder="e.g. CS101" required>
+          </div>
+          <div class="form-actions">
+            <button class="btn btn-primary btn-round"><i class="fas fa-save me-2"></i>Save Enrollment</button>
+            <a class="btn btn-outline-secondary btn-round" href="{{ url_for('view_enrollments') }}"><i class="fas fa-list me-2"></i>View Enrollments</a>
+          </div>
+        </form>
+      </div>
+    {% endif %}
+
+    <!-- ===== SETUP COURSES PAGE ===== -->
+    {% if page == "setup_courses" %}
+      <div class="panel">
+        <h2 class="panel-title"><i class="fas fa-cogs"></i> Course setup</h2>
+        <p class="panel-sub">Add required courses and prerequisite rules.</p>
+
+        <div class="row g-4">
+          <div class="col-12 col-lg-6">
+            <div class="card-soft">
+              <h5><i class="fas fa-bookmark me-2" style="color: var(--maroon-bright);"></i> Add required course</h5>
+              <form method="post" class="mt-3">
+                <input name="required_course" class="form-control input-soft mb-3" placeholder="e.g. CS101">
+                <button class="btn btn-primary btn-round"><i class="fas fa-plus me-2"></i>Add Required Course</button>
+              </form>
+            </div>
+          </div>
+
+          <div class="col-12 col-lg-6">
+            <div class="card-soft">
+              <h5><i class="fas fa-link me-2" style="color: var(--maroon-bright);"></i> Add prerequisite</h5>
+              <form method="post">
+                <div class="row g-2 mb-3">
+                  <div class="col-md-6">
+                    <input name="course_code" class="form-control input-soft" placeholder="Course e.g. CS201">
+                  </div>
+                  <div class="col-md-6">
+                    <input name="prereq_code" class="form-control input-soft" placeholder="Prereq e.g. CS101">
+                  </div>
+                </div>
+                <button class="btn btn-primary btn-round"><i class="fas fa-link me-2"></i>Add Prerequisite</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    {% endif %}
+
+    <!-- ===== TABLE VIEW (generic) ===== -->
+    {% if page == "table" %}
+      <div class="panel">
+        <h2 class="panel-title"><i class="fas fa-table"></i> {{ title }}</h2>
+        <p class="panel-sub">Data listing from smart_university database.</p>
+
+        <div class="table-wrap">
+          <table class="table table-borderless align-middle mb-0">
+            <thead class="thead-soft">
+              <tr>
+                {% for h in headers %}
+                  <th class="th">{{ h }}</th>
+                {% endfor %}
+              </tr>
+            </thead>
+            <tbody>
+              {% if rows and rows|length > 0 %}
+                {% for r in rows %}
+                  <tr class="row-soft">
+                    {% for c in r %}
+                      <td class="td">{{ c }}</td>
+                    {% endfor %}
+                  </tr>
+                {% endfor %}
+              {% else %}
+                <tr><td colspan="{{ headers|length }}" class="text-center p-5 text-muted">No data found.</td></tr>
+              {% endif %}
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Back to Home button for table views -->
+        <div class="text-center mt-4">
+          <a href="{{ url_for('home') }}" class="btn btn-outline-secondary btn-round"><i class="fas fa-home me-2"></i>Back to Home</a>
+        </div>
+      </div>
+    {% endif %}
+
+    <!-- ===== RUN OUTPUT PAGE ===== -->
+    {% if page == "run" %}
+      <div class="panel">
+        <h2 class="panel-title"><i class="fas fa-terminal"></i> System Output</h2>
+        <p class="panel-sub">Analysis results from academic computation modules.</p>
+
+        <div class="row g-4">
+          <div class="col-12 col-lg-6">
+            <div class="card-soft">
+              <h5><i class="fas fa-chart-bar me-2" style="color: var(--maroon-bright);"></i> Grade Analysis Results</h5>
+              <pre class="codebox">{{ haskell_out }}</pre>
+            </div>
+          </div>
+
+          <div class="col-12 col-lg-6">
+            <div class="card-soft">
+              <h5><i class="fas fa-graduation-cap me-2" style="color: var(--maroon-bright);"></i> Graduation Eligibility Results</h5>
+              <pre class="codebox">{{ prolog_text }}</pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="text-center mt-4">
+          <a href="{{ url_for('home') }}" class="btn btn-primary btn-round"><i class="fas fa-home me-2"></i>Back to Home</a>
+        </div>
+      </div>
+    {% endif %}
+
+    <!-- Footer with credit -->
+    <div class="footer-note">
+      <i class="fas fa-circle me-2" style="color: var(--maroon-bright); font-size: 0.4rem;"></i>
+      Smart University Management System
+      <i class="fas fa-circle ms-2" style="color: var(--maroon-bright); font-size: 0.4rem;"></i>
+      <div class="credit">
+        <i class="fas fa-heart" style="color: var(--maroon-bright);"></i> cc by Syierah, Dilah, Kirin <i class="fas fa-heart" style="color: var(--maroon-bright);"></i>
+      </div>
+    </div>
+  </main>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
